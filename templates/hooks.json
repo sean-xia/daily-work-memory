@@ -1,0 +1,11 @@
+{
+  "daily-review-check": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "<PYTHON_CMD> <HOME>/.gemini/memory/scripts/check_daily_review_hook.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

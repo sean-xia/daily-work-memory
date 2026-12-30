@@ -1,0 +1,21 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 0 22 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "执行每日工作复盘任务。1. 运行 extract_recent_sessions.py --auto-since-last 提取自上次复盘以来的会话摘要。2. 若无实质新增工作，简短记录今日无新增并退出。3. 若有新增，提炼已完成事项、关键产出文件路径、用户新纠正的偏好禁忌与未完成待办。4. 将完整复盘写入 memory/daily/<YYYY-MM-DD>.md。5. 滚动更新 memory/recent_work.md，清理超过 14 天的旧条目，总大小控制在 3500 字节以内。"
+  ],
+  "restart_policy": "always",
+  "display_name": "每日工作复盘",
+  "description": "每天固定时间自动提取上次复盘以来的工作会话，写入按日日志并滚动更新全局记忆文件。",
+  "agent_permissions": {
+    "access_grants": [
+      "command(<PYTHON_CMD> <MEMORY_DIR>/scripts/extract_recent_sessions.py)",
+      "read_file(<MEMORY_DIR>)",
+      "write_file(<MEMORY_DIR>)",
+      "read_file(<BRAIN_DIR>)"
+    ]
+  }
+}
